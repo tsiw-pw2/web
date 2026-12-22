@@ -32,7 +32,7 @@ export default defineConfig(({ mode }) => {
                         return req.url
                     },
                 },
-                "^/(sessions|users|campaigns|beaches|waste-items|waste-categories|dashboards)": {
+                "^/(uploads|sessions|users|campaigns|beaches|waste-items|waste-categories|dashboards)": {
                     target: apiTarget,
                     changeOrigin: true,
                 },

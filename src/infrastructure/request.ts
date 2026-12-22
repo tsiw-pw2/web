@@ -2,6 +2,7 @@ export {
     ApiRequestError,
     CLIENT_SAFE_REQUEST_FAILED,
     isApiRequestError,
+    apiUserMessage,
     apiGet,
     apiPost,
     apiPatch,

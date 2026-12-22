@@ -1,6 +1,6 @@
 import { toastError } from "@/infrastructure/appToast"
 import { isApiServiceUnavailableError } from "@/infrastructure/apiErrors"
-import { isApiRequestError } from "@/infrastructure/request"
+import { apiUserMessage, isApiRequestError } from "@/infrastructure/request"
 
 export type ListMutationToastMode = "create" | "save" | "delete"
 
@@ -26,7 +26,7 @@ export function describeListMutationFailure(
             return opts.conflictDetail ?? "Este nome ou combinação já está a ser utilizada. Ajusta os dados e tenta outra vez."
         }
         if (e.httpStatus === 400) {
-            return "Os dados enviados não são válidos. Revisa os campos obrigatórios e o formato."
+            return apiUserMessage(e) ?? "Os dados enviados não são válidos. Revisa os campos obrigatórios e o formato."
         }
         if (e.httpStatus === 429) {
             return "Foram feitos demasiados pedidos seguidos. Espera um pouco e tenta outra vez."

@@ -21,6 +21,7 @@ export async function updateCampaign(
         endDate: draft.endDate,
         status: draft.status,
         information: draft.information,
+        vacancies: draft.vacancies,
         district: draft.district,
     }
     if (getLink(resource, "update")) {

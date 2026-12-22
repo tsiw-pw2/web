@@ -20,6 +20,7 @@ export function useBeachesListMutations(routeApi: RouteApi) {
             toastFromListMutationError(e, {
                 mode: "delete",
                 forbiddenDetail: beachDeleteMutationMessages.forbiddenDetail,
+                conflictDetail: beachDeleteMutationMessages.conflictDetail,
             })
         }
     }
@@ -45,7 +46,6 @@ export function useBeachesListMutations(routeApi: RouteApi) {
             toastFromListMutationError(e, {
                 mode: "create",
                 forbiddenDetail: beachCreateMutationMessages.forbiddenDetail,
-                conflictDetail: beachCreateMutationMessages.conflictDetail,
             })
         }
     }
@@ -59,7 +59,6 @@ export function useBeachesListMutations(routeApi: RouteApi) {
             toastFromListMutationError(e, {
                 mode: "save",
                 forbiddenDetail: beachSaveMutationMessages.forbiddenDetail,
-                conflictDetail: beachSaveMutationMessages.conflictDetail,
             })
         }
     }

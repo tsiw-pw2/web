@@ -18,6 +18,7 @@ const {
     showEnrollmentClosed,
     showMyRegistrationStatus,
     enrollmentProfileBlockReason,
+    campaignBlockReason,
     showAlreadyEnrolledHint,
     canceling,
     cancelRegistrationOpen,
@@ -94,7 +95,7 @@ const organizerPhone = computed(() => campaign.value.organizer?.phone?.trim() ||
             <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between border-b border-neutral-200 pb-2">
                     <p class="font-medium text-neutral-500"> Voluntários </p>
-                    <div class="mt-1 text-neutral-950"> {{ campaign.metrics.registrationsCount }} </div>
+                    <div class="mt-1 text-neutral-950"> {{ campaign.metrics.registrationsCount }}<template v-if="campaign.vacancies != null"> de {{ campaign.vacancies }} vagas</template> </div>
                 </div>
                 <div class="flex items-center justify-between border-b border-neutral-200 pb-2">
                     <p class="font-medium text-neutral-500"> Praias </p>
@@ -125,7 +126,7 @@ const organizerPhone = computed(() => campaign.value.organizer?.phone?.trim() ||
                     <div class="text-neutral-950"> {{ campaign.metrics.commentsCount }} </div>
                 </div>
                 <div
-                    v-if="profile && (canEnroll || showMyRegistrationStatus || enrollmentProfileBlockReason || showEnrollmentClosed || showAlreadyEnrolledHint)"
+                    v-if="profile && (canEnroll || showMyRegistrationStatus || enrollmentProfileBlockReason || campaignBlockReason || showEnrollmentClosed || showAlreadyEnrolledHint)"
                     class="flex flex-col gap-3"
                 >
                     <div v-if="showMyRegistrationStatus" class="flex flex-col gap-3">
@@ -155,6 +156,9 @@ const organizerPhone = computed(() => campaign.value.organizer?.phone?.trim() ||
                     >
                         Inscrever-me
                     </Button>
+                    <p v-else-if="campaignBlockReason" class="text-sm leading-5 text-neutral-600">
+                        {{ campaignBlockReason }}
+                    </p>
                     <p v-else-if="enrollmentProfileBlockReason" class="text-sm leading-5 text-neutral-600">
                         {{ enrollmentProfileBlockReason }}
                         <RouterLink :to="routePaths.settingsProfile" class="font-medium text-neutral-950 underline">

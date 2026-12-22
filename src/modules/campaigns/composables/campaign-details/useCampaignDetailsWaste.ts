@@ -2,7 +2,7 @@ import { computed, ref, type Ref } from "vue"
 import { deleteCampaignWasteCollection, postCampaignWasteCollection, type CreateCampaignWasteCollectionBody, } from "@/modules/campaigns/services/campaignWasteCollections"
 import type { CampaignDetails, CampaignDetailsWasteCollection } from "@/modules/campaigns/types/details"
 import { toastError, toastSuccess } from "@/infrastructure/appToast"
-import { isApiRequestError } from "@/infrastructure/request"
+import { apiUserMessage, isApiRequestError } from "@/infrastructure/request"
 
 type WasteTabs = {
     wasteBeachId: Ref<string | undefined>
@@ -64,7 +64,10 @@ export function useCampaignDetailsWaste(
             if (isApiRequestError(e) && e.httpStatus === 403) {
                 toastError("Não podes registar aqui", "Só organizadores e administradores podem registar recolhas.")
             } else {
-                toastError("Não foi possível registar", "Verifica os dados e tenta outra vez.")
+                toastError(
+                    "Não foi possível registar",
+                    (isApiRequestError(e) && apiUserMessage(e)) || "Verifica os dados e tenta outra vez.",
+                )
             }
         } finally {
             postingWasteCollection.value = false

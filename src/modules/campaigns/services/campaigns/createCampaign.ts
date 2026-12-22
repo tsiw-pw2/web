@@ -12,6 +12,7 @@ export async function createCampaign(draft: CampaignCreateDraft): Promise<Campai
         endDate: draft.endDate,
         status: draft.status,
         information: draft.information,
+        vacancies: draft.vacancies,
         district: draft.district?.trim() ?? "",
         beachIds: draft.beachIds ?? [],
     })

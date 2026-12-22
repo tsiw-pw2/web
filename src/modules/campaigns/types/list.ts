@@ -24,6 +24,8 @@ export type CampaignCreateDraft = {
     endDate: string
     status: string
     information: string
+    // null = sem limite
+    vacancies: number | null
     district?: string
     beachIds?: string[]
 }

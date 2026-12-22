@@ -133,15 +133,31 @@ function onSubmit() {
                         </div>
                     </div>
 
-                    <div class="flex flex-col gap-1">
-                        <FieldLabel required :for="`${fieldPrefix}-status`">Estado</FieldLabel>
-                        <Select
-                            :id="`${fieldPrefix}-status`"
-                            v-model="form.status"
-                            class="w-full"
-                            :options="statusOptions"
-                            placeholder="Estado da campanha"
-                        />
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div class="flex flex-col gap-1">
+                            <FieldLabel required :for="`${fieldPrefix}-status`">Estado</FieldLabel>
+                            <Select
+                                :id="`${fieldPrefix}-status`"
+                                v-model="form.status"
+                                class="w-full"
+                                :options="statusOptions"
+                                placeholder="Estado da campanha"
+                            />
+                        </div>
+
+                        <div class="flex flex-col gap-1">
+                            <FieldLabel optional :for="`${fieldPrefix}-vacancies`">Vagas</FieldLabel>
+                            <Input
+                                :id="`${fieldPrefix}-vacancies`"
+                                v-model="form.vacancies"
+                                class="w-full"
+                                type="number"
+                                min="1"
+                                max="100000"
+                                step="1"
+                                placeholder="Sem limite"
+                            />
+                        </div>
                     </div>
 
                     <div class="flex flex-col gap-1">

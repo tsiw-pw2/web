@@ -8,7 +8,9 @@ export function mergeCampaignEnrollmentSnapshot(
 ): void {
     target.metrics = source.metrics
     target.viewerCanPostComment = source.viewerCanPostComment
+    target.vacancies = source.vacancies
     target.viewerCanEnroll = source.viewerCanEnroll
+    target.viewerEnrollBlockReason = source.viewerEnrollBlockReason
     target.viewerRegistration = source.viewerRegistration
     if (source.links) {
         target.links = source.links

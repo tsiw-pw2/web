@@ -226,9 +226,7 @@ export const SHOWCASE_ERROR_MESSAGE_GROUPS: ShowcaseErrorMessageGroup[] = [
         label: "Praias",
         rows: [
             row("Criar - 403", beachCreateMutationMessages.forbiddenDetail, "modules/beaches/lib/beachListMutationMessages.ts"),
-            row("Criar - 409", beachCreateMutationMessages.conflictDetail, "modules/beaches/lib/beachListMutationMessages.ts"),
             row("Guardar - 403", beachSaveMutationMessages.forbiddenDetail, "modules/beaches/lib/beachListMutationMessages.ts"),
-            row("Guardar - 409", beachSaveMutationMessages.conflictDetail, "modules/beaches/lib/beachListMutationMessages.ts"),
             row("Eliminar - 403", beachDeleteMutationMessages.forbiddenDetail, "modules/beaches/lib/beachListMutationMessages.ts"),
         ],
     },

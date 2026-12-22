@@ -15,7 +15,7 @@ const props = defineProps<{
     rightIcon?: InputIconProp
 }>()
 
-const modelValue = defineModel<string | undefined>()
+const modelValue = defineModel<string | number | undefined>()
 const slots = useSlots()
 const attrs = useAttrs()
 

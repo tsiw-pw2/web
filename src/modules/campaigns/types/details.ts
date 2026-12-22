@@ -96,10 +96,13 @@ export type CampaignDetails = {
     districtCode: string | null
     status: number
     editStatus: CampaignStatusKey
+    // null = sem limite
+    vacancies: number | null
     organizer: CampaignDetailsOrganizer | null
     beaches: CampaignDetailsBeach[]
     metrics: CampaignDetailsMetrics
     viewerCanPostComment: boolean
     viewerCanEnroll: boolean
+    viewerEnrollBlockReason: string | null
     viewerRegistration: CampaignDetailsViewerRegistration | null
 }

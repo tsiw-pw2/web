@@ -1,9 +1,10 @@
 import { computed, ref, watch, type Ref } from "vue"
 import { toastError, toastSuccess } from "@/infrastructure/appToast"
-import { isApiRequestError } from "@/infrastructure/request"
+import { apiUserMessage, isApiRequestError } from "@/infrastructure/request"
 import { isApiServiceUnavailableError } from "@/infrastructure/apiErrors"
 import { isEnrollmentClosedStatus, ENROLLABLE_CAMPAIGN_STATUS_KEYS } from "@/modules/campaigns/lib/campaignStatus"
 import { canSelfEnrollInCampaign } from "@/modules/campaigns/lib/canSelfEnrollInCampaign"
+import { enrollmentBlockMessage } from "@/modules/campaigns/lib/enrollmentBlockMessage"
 import { hasActiveRegistration } from "@/modules/campaigns/lib/canVolunteerEnroll"
 import { shouldReloadRegistrationsListAfterChange } from "@/modules/campaigns/lib/shouldReloadRegistrationsListAfterChange"
 import { viewerRegistrationBelongsToProfile } from "@/modules/campaigns/lib/viewerRegistrationOwnership"
@@ -18,7 +19,7 @@ import { campaignEnrollmentProfileBlockMessage } from "@/shared/lib/birthDate"
 function registrationManagementToastError(e: unknown, fallbackTitle: string) {
     if (isApiRequestError(e)) {
         if (e.httpStatus === 403) {
-            toastError("Não tens permissão para esta ação.")
+            toastError(apiUserMessage(e) ?? "Não tens permissão para esta ação.")
             return
         }
         if (e.httpStatus === 404) {
@@ -123,6 +124,13 @@ export function useCampaignRegistrationActions(
         return isEnrollmentClosedStatus(c.editStatus)
     })
 
+    // Campanha cheia ou já começada (quem organiza não vê, porque não se inscreve).
+    const campaignBlockReason = computed(() => {
+        const c = campaign.value
+        if (!c || c.organizer?.id === profile.value?.id) return null
+        return enrollmentBlockMessage(c.viewerEnrollBlockReason)
+    })
+
     const showMyRegistrationStatus = computed(() => hasActiveRegistration(ownedViewerRegistration()))
 
     const enrollmentProfileBlockReason = computed(() => {
@@ -180,7 +188,7 @@ export function useCampaignRegistrationActions(
                 } else if (!ENROLLABLE_CAMPAIGN_STATUS_KEYS.has(fresh.editStatus)) {
                     toastError("As inscrições não estão abertas nesta campanha.")
                 } else {
-                    toastError("Não foi possível concluir a inscrição.")
+                    toastError(enrollmentBlockMessage(fresh.viewerEnrollBlockReason) ?? "Não foi possível concluir a inscrição.")
                 }
                 return
             }
@@ -269,6 +277,7 @@ export function useCampaignRegistrationActions(
         canEnroll,
         showEnrollmentClosed,
         enrollmentProfileBlockReason,
+        campaignBlockReason,
         showAlreadyEnrolledHint,
         showMyRegistrationStatus,
         enroll,

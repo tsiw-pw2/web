@@ -21,6 +21,11 @@ export function isApiRequestError(e: unknown): e is ApiRequestError {
     return e instanceof ApiRequestError
 }
 
+// As mensagens da API escritas para o utilizador são frases terminadas em ponto; as técnicas não.
+export function apiUserMessage(e: ApiRequestError): string | null {
+    return e.message !== CLIENT_SAFE_REQUEST_FAILED && e.message.endsWith(".") ? e.message : null
+}
+
 function resolveUrl(path: string): string {
     const base = getApiBaseUrl().replace(/\/$/, "")
     const p = path.startsWith("/") ? path : `/${path}`

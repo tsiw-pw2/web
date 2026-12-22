@@ -30,6 +30,8 @@ export function useCampaignUpsertForm(
         endDate: "",
         status: undefined as string | undefined,
         information: "",
+        // O campo numérico devolve número depois de editado.
+        vacancies: "" as string | number,
         district: undefined as string | undefined,
         selectedBeachIds: [] as string[],
         beachesLoading: false,
@@ -80,6 +82,7 @@ export function useCampaignUpsertForm(
         form.endDate = toDateInputValueFromUnknown(d.endDate)
         form.status = d.editStatus
         form.information = d.description?.trim() ?? ""
+        form.vacancies = d.vacancies != null ? String(d.vacancies) : ""
         form.district = d.districtCode ?? undefined
         form.selectedBeachIds = d.beaches.map((b) => b.id)
     }
@@ -143,6 +146,7 @@ export function useCampaignUpsertForm(
             endDate: form.endDate,
             status: form.status!,
             information: form.information,
+            vacancies: form.vacancies === "" ? null : Number(form.vacancies),
             district: form.district,
         }
         if (!isEdit.value) {
@@ -186,6 +190,7 @@ export function useCampaignUpsertForm(
         form.endDate = ""
         form.status = isEdit.value ? undefined : CAMPAIGN_CREATE_DEFAULT_STATUS
         form.information = ""
+        form.vacancies = ""
         form.district = undefined
         form.selectedBeachIds = []
     }

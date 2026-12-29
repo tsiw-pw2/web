@@ -25,7 +25,16 @@ describe("canRecordWasteCollection", () => {
         expect(canRecordWasteCollection(campaign(), adminProfile)).toBe(true)
     })
 
-    it("nega voluntário inscrito", () => {
+    it("nega a todos numa campanha cancelada", () => {
+        const cancelada = campaign({ editStatus: "cancelada" })
+        expect(canRecordWasteCollection(cancelada, organizerProfile)).toBe(false)
+        expect(canRecordWasteCollection(cancelada, adminProfile)).toBe(false)
+    })
+
+    it("permite voluntário só quando a API o autoriza", () => {
+        const links = { recordWaste: { href: "/campaigns/camp-1/waste-collections", method: "POST" } } as CampaignDetails["links"]
+        expect(canRecordWasteCollection(campaign({ links }), volunteerProfile)).toBe(true)
         expect(canRecordWasteCollection(campaign(), volunteerProfile)).toBe(false)
+        expect(canRecordWasteCollection(campaign({ links, editStatus: "cancelada" }), volunteerProfile)).toBe(false)
     })
 })

@@ -41,11 +41,11 @@ export function campaignStatusLabel(key: CampaignStatusKey | string | undefined 
 }
 
 export const ENROLLABLE_CAMPAIGN_STATUS_KEYS = new Set<CampaignStatusKey>([
+    "planeada",
     "aberta_inscricoes",
 ])
 
 const ENROLLMENT_CLOSED_STATUS_KEYS = new Set<CampaignStatusKey>([
-    "planeada",
     "encerrada_inscricoes",
     "em_progresso",
     "concluida",

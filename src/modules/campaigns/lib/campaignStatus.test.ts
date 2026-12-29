@@ -17,7 +17,8 @@ describe("campaignStatusLabel", () => {
 })
 
 describe("enrollment status keys", () => {
-    it("só aberta_inscricoes é elegível para auto-inscrição", () => {
+    it("planeada e aberta_inscricoes são elegíveis para auto-inscrição", () => {
+        expect(ENROLLABLE_CAMPAIGN_STATUS_KEYS.has("planeada")).toBe(true)
         expect(ENROLLABLE_CAMPAIGN_STATUS_KEYS.has("aberta_inscricoes")).toBe(true)
         expect(ENROLLABLE_CAMPAIGN_STATUS_KEYS.has("encerrada_inscricoes")).toBe(false)
     })

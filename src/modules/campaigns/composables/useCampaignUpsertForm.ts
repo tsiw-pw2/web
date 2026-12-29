@@ -35,6 +35,8 @@ export function useCampaignUpsertForm(
         district: undefined as string | undefined,
         selectedBeachIds: [] as string[],
         beachesLoading: false,
+        // Uma campanha concluída já não muda de estado.
+        isFinished: false,
         detailsLoading: false,
         get isEdit() {
             return isEdit.value
@@ -81,6 +83,7 @@ export function useCampaignUpsertForm(
         form.startDate = toDateInputValueFromUnknown(d.startDate)
         form.endDate = toDateInputValueFromUnknown(d.endDate)
         form.status = d.editStatus
+        form.isFinished = d.editStatus === "concluida"
         form.information = d.description?.trim() ?? ""
         form.vacancies = d.vacancies != null ? String(d.vacancies) : ""
         form.district = d.districtCode ?? undefined

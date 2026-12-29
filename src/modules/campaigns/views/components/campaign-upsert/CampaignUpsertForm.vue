@@ -39,7 +39,9 @@ const { form, handleFormSubmit, goBackToDetails, close } = useCampaignUpsertForm
 )
 
 const statusOptions = computed(() =>
-    props.mode === "create" ? CAMPAIGN_CREATE_STATUS_SELECT_OPTIONS : CAMPAIGN_STATUS_SELECT_OPTIONS,
+    props.mode === "create"
+        ? CAMPAIGN_CREATE_STATUS_SELECT_OPTIONS
+        : CAMPAIGN_STATUS_SELECT_OPTIONS.filter((option) => !form.isFinished || option.value === "concluida"),
 )
 
 function beachNameById(beachId: string): string {

@@ -131,6 +131,7 @@ const organizerPhone = computed(() => campaign.value.organizer?.phone?.trim() ||
                 >
                     <div v-if="showMyRegistrationStatus" class="flex flex-col gap-3">
                         <Button
+                            v-if="campaign.editStatus !== 'concluida'"
                             type="button"
                             variant="secondary"
                             class="w-full touch-manipulation"

@@ -1,8 +1,8 @@
-# Frontend — Limpeza de Praias
+# Mariva Web
 
-Interface web (Vue 3 + Vite). Consome a API REST via proxy em desenvolvimento.
+Site da **Mariva**, a plataforma que junta voluntários e organizadores em limpezas de praias. Usa a [API](https://github.com/tsiw-pw2/api) e partilha as contas e os dados com a [app móvel](https://github.com/tsiw-pw2/mobile).
 
-Guia completo para correr API + Web: [README na raiz](../README.md).
+Feito com Vue 3, Vite, TypeScript e Tailwind CSS.
 
 ---
 
@@ -10,13 +10,14 @@ Guia completo para correr API + Web: [README na raiz](../README.md).
 
 ### 1. Pré-requisitos
 
-- Node.js 20+
-- pnpm
-- **API a correr** em `http://127.0.0.1:3000` (ver [api/README.md](../api/README.md))
+- Node.js 22.12 ou mais recente
+- pnpm (`npm install -g pnpm`)
+- A [API](https://github.com/tsiw-pw2/api) a correr em `http://127.0.0.1:3000`
 
 ### 2. Instalar e configurar
 
 ```bash
+git clone https://github.com/tsiw-pw2/web.git
 cd web
 pnpm install
 cp .env.example .env
@@ -25,10 +26,10 @@ cp .env.example .env
 | Variável | Desenvolvimento |
 | -------- | --------------- |
 | `VITE_API_URL` | Deixa **vazio** (usa proxy Vite) |
-| `VITE_DEV_API_PORT` | `3000` — igual a `PORT` em `api/.env` |
+| `VITE_DEV_API_PORT` | **Muda para `3000`**, a porta da API. O `.env.example` traz `3001` |
 | `VITE_APP_NAME` | Nome no título do browser (ex.: `Mariva`) |
 
-Na API, `CLIENT_URL` deve ser `http://localhost:5173` (CORS).
+Na API, `CLIENT_URL` deve ser `http://localhost:5173`.
 
 ### 3. Arrancar
 
@@ -38,20 +39,24 @@ pnpm run dev
 
 Abre **[http://localhost:5173](http://localhost:5173)**.
 
-### 4. Entrar na app
+### 4. Entrar
 
-Com seed da API (`pnpm run db:seed` em `api/`):
+As contas existem depois de correr `pnpm run db:seed` na API. Esse comando **apaga tudo** o que estiver na base de dados.
 
-- Admin: `admin@demo.local` / `Demo2026!`
-- Organizador: `organizador1@demo.local` / `Demo2026!`
-- Voluntário: `vol01.maria.silva@email.pt` / `Demo2026!`
+| Conta | Perfil |
+| ----- | ------ |
+| `admin@demo.pt` | Administrador |
+| `organizador@demo.pt` | Organizador |
+| `voluntario2@demo.pt` | Voluntário |
+
+A palavra-passe é o valor de `SEED_DEFAULT_PASSWORD` no `.env` da API (`Demo2026!`, se não o mudares).
 
 ---
 
 ## Ordem de arranque
 
 ```
-1. MySQL
+1. Base de dados
 2. cd api && pnpm run dev      ← terminal 1
 3. cd web && pnpm run dev      ← terminal 2
 4. http://localhost:5173
